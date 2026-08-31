@@ -1,0 +1,81 @@
+name: 不具合報告
+description: 表示、検索、地図、操作などの不具合を報告します
+title: "[不具合] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご報告ありがとうございます。Issueは公開されます。個人情報、秘密情報、正確な自宅位置を含めないでください。
+        セキュリティ上の問題は、このフォームではなくPrivate Vulnerability Reportingから報告してください。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 不具合の種類
+      options:
+        - 地図・境界表示
+        - 都道府県・市区町村・町・大字等の選択
+        - 年代切替・場所の履歴
+        - 検索
+        - 地名の由来
+        - 飛び地
+        - 現在地・座標入力・共有URL
+        - 表示崩れ・アクセシビリティ
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 問題を確認したページ
+      description: 正確な自宅座標を含む共有URLは貼らず、通常のページURLまたは機能名を記載してください。
+      placeholder: https://machi-reki.com/ または「茨城県の年代切替」
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 利用環境
+      description: 端末、OS、ブラウザとおおよそのバージョンを記載してください。
+      placeholder: PC / macOS / Chrome など
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 問題が起きるまでの操作を順番に記載してください。
+      placeholder: |
+        1. 日本全国を開く
+        2. 茨城県を選択する
+        3. 年代を変更する
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際に起きたこと
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待していた動作
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: 補足・スクリーンショット
+      description: 個人情報、正確な生活圏、認証情報が映っていないことを確認してください。
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 確認事項
+      options:
+        - label: 既存のIssueに同じ報告がないことを確認しました。
+          required: true
+        - label: 個人情報、秘密情報、正確な自宅位置を含めていません。
+          required: true
+        - label: セキュリティ上の問題ではありません。
+          required: true
+

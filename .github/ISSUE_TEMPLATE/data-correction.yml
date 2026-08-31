@@ -1,0 +1,84 @@
+name: 歴史・地名データの訂正
+description: 行政区域、自治体変遷、地名の由来、飛び地、出典の訂正を提案します
+title: "[データ訂正] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご提案ありがとうございます。資料に書かれている内容と推測を分けて確認するため、公開されている根拠資料を添えてください。
+        Issueは公開されます。ご自身との関係や正確な自宅位置など、訂正判断に不要な個人情報は記載しないでください。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 訂正の種類
+      options:
+        - 行政区域・境界
+        - 市区町村の成立・廃止・合併
+        - 過去の自治体名・所属
+        - 都道府県名・市区町村名の由来
+        - 町名・大字等の由来
+        - 飛び地・囲繞地
+        - 出典・リンク
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 対象地域
+      description: 都道府県、市区町村、町・大字等の名称を記載してください。個人の住所は記載しないでください。
+      placeholder: 茨城県水戸市三の丸
+    validations:
+      required: true
+  - type: input
+    id: period
+    attributes:
+      label: 対象時点・期間
+      description: 年代に関係する場合に記載してください。
+      placeholder: 1955年4月1日、明治期、現在 など
+  - type: textarea
+    id: current
+    attributes:
+      label: 現在表示されている内容
+      description: まち歴上の記載を、必要な範囲で要約してください。
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 訂正案
+      description: どの部分を、どのように訂正すべきか記載してください。資料にない推測は分けてください。
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: 根拠資料のURL
+      description: 国、自治体、公的機関、図書館、公文書館、博物館、大学などが公開する資料を優先してください。
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: source_detail
+    attributes:
+      label: 資料名・発行主体・該当箇所
+      description: PDFの場合はページ番号、Webページの場合は見出しなども記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: uncertainty
+    attributes:
+      label: 複数説・未確定事項
+      description: 資料が複数説、伝承、推定、由来不明としている場合は、その内容を記載してください。
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 確認事項
+      options:
+        - label: 既存のIssueに同じ提案がないことを確認しました。
+          required: true
+        - label: 根拠資料の記載と自分の推測を区別しました。
+          required: true
+        - label: 個人情報、秘密情報、正確な自宅位置を含めていません。
+          required: true
+

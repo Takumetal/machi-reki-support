@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: セキュリティ上の問題を非公開で報告
+    url: https://github.com/Takumetal/machi-reki-support/security/advisories/new
+    about: 脆弱性や秘密情報の露出は公開Issueへ書かず、こちらから報告してください。
+  - name: まち歴を開く
+    url: https://machi-reki.com/
+    about: 公開中のサービスを確認します。
+
